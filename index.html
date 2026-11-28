@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Becoming Space · Dr. Garima Tripathi</title>
+<meta name="description" content="Everyday wellness and personal growth with physiotherapist Dr. Garima Tripathi. Movement, breathing, food and women's health, in Hindi + English.">
+<meta property="og:title" content="The Becoming Space · Dr. Garima Tripathi">
+<meta property="og:description" content="Wellness begins in the little things. Book a free intro call.">
+<meta property="og:image" content="https://thebecomingspace.me/logo.svg">
+<meta property="og:url" content="https://thebecomingspace.me">
+<meta name="theme-color" content="#F4EDE4">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EDE4;--ink:#3F3A2F;--muted:#6B6252;--sand:#E3D3BD;--clay:#B5683F;--sage:#8E9A74;--cream:#FFF8F0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay)}
+h1,h2,h3{font-weight:400;line-height:1.1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px;transition:transform .25s,background .25s,color .25s;min-height:48px}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:var(--bg)}.btn.dark:hover{background:var(--clay)}
+.btn.line{border:1px solid var(--ink)}.btn.line:hover{background:var(--ink);color:var(--bg)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(244,237,228,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:box-shadow .3s}
+header.nav.scrolled{box-shadow:0 1px 0 var(--sand)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;font-weight:500}
+.logo img{width:36px;height:36px;border-radius:50%}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center;font-size:16px}
+.nav ul a{text-decoration:none}
+.nav ul a:not(.btn):hover{color:var(--clay)}
+.nav .btn{padding:10px 20px;min-height:44px;background:var(--clay);color:var(--cream)}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.menu-btn span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
+
+/* hero */
+.hero{padding:56px 0 100px;position:relative}
+.hero .wrap{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.hero-copy{flex:1 1 460px;min-width:0;position:relative;z-index:2}
+.pill{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--sand);font-size:14px}
+.hero h1{margin-top:24px;font-weight:500;font-size:clamp(44px,6.6vw,86px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--clay);display:inline-block;animation:bob 4s ease-in-out infinite}
+.hero p.lead{margin-top:24px;font-size:20px;color:var(--muted);max-width:520px}
+.hero .ctas{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{flex:1 1 420px;position:relative;min-height:540px;display:flex;justify-content:center}
+.blob{position:absolute;animation:morph 14s ease-in-out infinite}
+.b1{width:min(480px,90vw);height:min(480px,90vw);background:var(--sand);top:10px}
+.b2{width:200px;height:200px;background:#C8D1B5;right:4%;bottom:0;animation-delay:-5s}
+.b3{width:90px;height:90px;background:#E8C4A6;left:6%;top:30px;animation-delay:-9s}
+.portrait{position:relative;width:320px;height:440px;margin-top:44px;border-radius:160px 160px 14px 14px;background:#CDB9A0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#5b5243;font-size:13px;letter-spacing:.16em;box-shadow:0 30px 60px rgba(63,58,47,.15)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:2%;bottom:40px;background:var(--cream);border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px rgba(63,58,47,.12);font-size:14px;animation:bob 5s ease-in-out infinite;z-index:3}
+.badge b{display:block;font-size:16px;font-weight:600}
+
+/* marquee */
+.marquee{border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);overflow:hidden;padding:18px 0;background:var(--cream)}
+.track{display:flex;gap:48px;width:max-content;animation:slide 30s linear infinite;font-size:22px;color:var(--muted)}
+.track span::after{content:"✿";margin-left:48px;color:var(--clay)}
+
+/* areas */
+.areas{background:var(--ink);color:var(--bg);padding:110px 0}
+.areas .eyebrow{color:#D7BE9C}
+.areas h2{margin:14px 0 50px;font-size:clamp(34px,4.4vw,52px)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.door{border-radius:120px 120px 16px 16px;padding:100px 24px 30px;min-height:320px;transition:transform .45s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.door:hover{transform:translateY(-12px)}
+.door svg{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:40px;height:40px;opacity:.9}
+.door h3{font-weight:500;font-size:24px}
+.door p{margin-top:10px;font-size:15px;line-height:1.5;opacity:.92}
+.d1{background:#B5683F}.d2{background:#7F8B66}.d3{background:#B98A4E}.d4{background:#9A6B5F}.d5{background:#5F6B5A}
+
+/* about */
+.about{padding:120px 0}
+.about .wrap{display:flex;gap:64px;flex-wrap:wrap;align-items:center}
+.about-copy{flex:999 1 480px;min-width:0}
+.about h2{margin-top:14px;font-size:clamp(32px,4vw,48px)}
+.about p{margin-top:20px;color:var(--muted);font-size:19px}
+.creds{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.creds span{padding:8px 14px;border:1px solid var(--sand);border-radius:999px;font-size:14px;background:var(--cream)}
+.quote{flex:1 1 280px;max-width:330px;aspect-ratio:1;border-radius:50%;background:#C8D1B5;display:flex;align-items:center;justify-content:center;text-align:center;padding:44px;font-size:22px;line-height:1.4;animation:sway 7s ease-in-out infinite}
+
+/* steps */
+.steps{padding:100px 0;border-top:1px solid var(--sand)}
+.steps h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:36px}
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{border:1px solid var(--sand);border-radius:18px;padding:30px;background:var(--cream);transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(63,58,47,.08)}
+.step .n{font-size:44px;color:var(--clay);line-height:1}
+.step h3{font-weight:500;font-size:21px;margin:12px 0 6px}
+.step p{color:var(--muted);font-size:16px}
+
+/* booking */
+.book{background:var(--sand);padding:100px 0}
+.book h2{text-align:center;font-size:clamp(32px,4vw,46px)}
+.book .sub{text-align:center;color:var(--muted);margin:12px auto 34px;max-width:560px}
+.cal{max-width:960px;margin:0 auto;background:var(--cream);border-radius:28px;overflow:hidden;min-height:440px;box-shadow:0 30px 60px rgba(63,58,47,.1)}
+.cal-placeholder{min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:40px}
+.cal-placeholder svg{width:56px;height:56px;color:var(--clay)}
+.cal-placeholder p{color:var(--muted);max-width:420px}
+.calendly-inline-widget{min-width:320px;height:700px}
+.disclaimer{font-size:13px;color:var(--muted);text-align:center;max-width:720px;margin:26px auto 0}
+
+/* footer */
+footer{padding:70px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.foot h3{font-size:30px;font-weight:500}
+.foot p{color:var(--muted);margin-top:8px}
+.socials{display:flex;gap:12px;flex-wrap:wrap}
+.socials a{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s,transform .25s}
+.socials a:hover{background:var(--clay);border-color:var(--clay);color:var(--cream);transform:translateY(-3px)}
+.socials svg{width:20px;height:20px}
+.copy{margin-top:50px;padding-top:24px;border-top:1px solid var(--sand);font-size:14px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* reveal + keyframes */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d-1{transition-delay:.1s}.reveal.d-2{transition-delay:.2s}.reveal.d-3{transition-delay:.3s}.reveal.d-4{transition-delay:.4s}
+@keyframes morph{0%,100%{border-radius:58% 42% 46% 54%/52% 46% 54% 48%}50%{border-radius:42% 58% 60% 40%/44% 58% 42% 56%}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media (max-width:820px){
+  .menu-btn{display:block}
+  .nav ul{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:6px;background:var(--bg);padding:20px 28px 28px;border-bottom:1px solid var(--sand);transform:translateY(-130%);transition:transform .35s}
+  .nav ul.open{transform:none}
+  .nav ul li{width:100%}.nav ul a{display:block;padding:12px 0}
+  .hero-art{min-height:480px}.portrait{width:270px;height:370px}
+  .areas,.about,.steps,.book{padding:72px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo"><img src="logo.svg" alt="">the becoming space</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul id="menu">
+      <li><a href="#areas">What I teach</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#book" class="btn">Book a call</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="pill reveal">Everyday wellness and personal growth</span>
+      <h1 class="reveal d-1">Wellness begins in the <em>little</em> things.</h1>
+      <p class="lead reveal d-2">Small, practical steps for your body and mind, from physiotherapist Dr. Garima Tripathi. In Hindi + English.</p>
+      <div class="ctas reveal d-3">
+        <a href="#book" class="btn dark">Book a free intro call</a>
+        <a href="#areas" class="btn line">See what I teach</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="false">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+      <div class="portrait reveal d-2">
+        <!-- Replace with: <img src="garima.jpg" alt="Dr. Garima Tripathi"> -->
+        <span>PHOTO OF GARIMA</span>
+      </div>
+      <div class="badge"><b>Little by Living</b>One small step a day</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Movement</span><span>Breathing</span><span>Nourishment</span><span>Women's wellness</span><span>Holistic wellness</span><span>Yoga</span><span>Mindful eating</span>
+    <span>Movement</span><span>Breathing</span><span>Nourishment</span><span>Women's wellness</span><span>Holistic wellness</span><span>Yoga</span><span>Mindful eating</span>
+  </div>
+</div>
+
+<section class="areas" id="areas">
+  <div class="wrap">
+    <p class="eyebrow reveal">Five areas · Little by Living</p>
+    <h2 class="reveal d-1">Pick a door. Start anywhere.</h2>
+    <div class="doors">
+      <div class="door d1 reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6m0 0-3 7m3-7 3 7M6 10l6-1 6 1"/></svg><h3>Movement</h3><p>Posture, mobility, back, neck and joint care. Simple breaks for long sitting days.</p></div>
+      <div class="door d2 reveal d-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8"/></svg><h3>Breathing</h3><p>Breath awareness, relaxation, meditation and yoga nidra.</p></div>
+      <div class="door d3 reveal d-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0zM9 8c0-2 3-2 3-4m3 4c0-2 3-2 3-4"/></svg><h3>Nourishment</h3><p>Real food, hydration, fibre and digestion. Mindful eating without rules.</p></div>
+      <div class="door d4 reveal d-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h3>Women's wellness</h3><p>PCOS, menstrual health, sleep and self-care, and what to ask your doctor.</p></div>
+      <div class="door d5 reveal d-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 21c-4-3-6-6-6-10a6 6 0 0 1 12 0c0 4-2 7-6 10zM12 21V9"/></svg><h3>Holistic</h3><p>How body, mind, surroundings and spirit connect, day to day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-copy">
+      <p class="eyebrow reveal">Hello, I'm Garima</p>
+      <h2 class="reveal d-1">Physiotherapist, researcher, and a big believer in small habits.</h2>
+      <p class="reveal d-2">My work starts from questions you already ask: where you sit the longest, how you breathe when you're calm, what's in season this week. It ends with one thing you can try today.</p>
+      <p class="reveal d-2">I write for working women and mothers, homemakers, office workers and young adults. Science with simplicity, care with compassion.</p>
+      <div class="creds reveal d-3"><span>Physiotherapist</span><span>MPT</span><span>PhD</span><span>Yoga &amp; Wellness</span><span>Hindi + English</span></div>
+    </div>
+    <div class="quote reveal d-2">“Understand your body. Nourish it wisely. Move mindfully. Breathe consciously.”</div>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <h2 class="reveal">How it works</h2>
+    <div class="step-grid">
+      <div class="step reveal"><div class="n">1</div><h3>Book a slot</h3><p>Choose a time that suits you in the calendar below.</p></div>
+      <div class="step reveal d-1"><div class="n">2</div><h3>Talk it through</h3><p>A short call about what you need and what you'd like to change.</p></div>
+      <div class="step reveal d-2"><div class="n">3</div><h3>Start small</h3><p>Get a simple plan that fits your real day, with follow-up if you want it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <h2 class="reveal">Find a time that works for you</h2>
+    <p class="sub reveal d-1">Book a free 15-minute intro call. We'll talk about physiotherapy, yoga and relaxation, or lifestyle support, and work out what fits you.</p>
+    <div class="cal reveal d-2" id="cal">
+      <div class="cal-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>
+        <h3>Booking calendar coming soon</h3>
+        <p>In the meantime, send a message on Instagram or email hello@thebecomingspace.me.</p>
+        <a class="btn dark" href="mailto:hello@thebecomingspace.me">Email us</a>
+      </div>
+    </div>
+    <p class="disclaimer">Content on this site and our social pages is general wellness education. It is not a diagnosis or a substitute for individual medical advice.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h3>the becoming space</h3>
+        <p>Everyday wellness and personal growth · Founded by Dr. Garima Tripathi</p>
+        <p><a href="mailto:hello@thebecomingspace.me">hello@thebecomingspace.me</a></p>
+      </div>
+      <nav class="socials" aria-label="Social links">
+        <a id="s-ig" href="https://www.instagram.com/thebecomingspace.life/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a id="s-fb" href="https://www.facebook.com/profile.php?id=100066780111412" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+        <a id="s-yt" href="https://www.youtube.com/@thebecomingspace" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a>
+        <a id="s-tt" href="https://www.tiktok.com/@thebecomingspace" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 4.5"/></svg></a>
+        <a id="s-li" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+      </nav>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> The Becoming Space</span><span>Little by Living</span></div>
+  </div>
+</footer>
+
+<script>
+/* ===== EDIT THESE LINKS ===== */
+const LINKS = {
+  calendly:  "",   // e.g. "https://calendly.com/garima-tripathi/intro-call" (leave empty to show the placeholder)
+  instagram: "https://www.instagram.com/thebecomingspace.life/",
+  facebook:  "https://www.facebook.com/profile.php?id=100066780111412",
+  youtube:   "https://www.youtube.com/@thebecomingspace",   // dummy — replace
+  tiktok:    "https://www.tiktok.com/@thebecomingspace",    // dummy — replace
+  linkedin:  "https://www.linkedin.com/"                    // dummy — replace
+};
+/* ============================ */
+const set=(id,url)=>{const a=document.getElementById(id);if(a&&url)a.href=url;};
+set('s-ig',LINKS.instagram);set('s-fb',LINKS.facebook);set('s-yt',LINKS.youtube);set('s-tt',LINKS.tiktok);set('s-li',LINKS.linkedin);
+
+if(LINKS.calendly){
+  const cal=document.getElementById('cal');
+  cal.innerHTML='<div class="calendly-inline-widget" data-url="'+LINKS.calendly+'?hide_gdpr_banner=1&background_color=fff8f0&text_color=3f3a2f&primary_color=b5683f"></div>';
+  const s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;document.body.appendChild(s);
+}
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const nav=document.querySelector('header.nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+
+const btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}));
+</script>
+</body>
+</html>
