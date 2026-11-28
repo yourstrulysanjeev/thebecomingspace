@@ -71,11 +71,59 @@ header.nav.scrolled{box-shadow:0 1px 0 var(--sand)}
 .areas .eyebrow{color:#D7BE9C}
 .areas h2{margin:14px 0 50px;font-size:clamp(34px,4.4vw,52px)}
 .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.door{border-radius:120px 120px 16px 16px;padding:100px 24px 30px;min-height:320px;transition:transform .45s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
-.door:hover{transform:translateY(-12px)}
-.door svg{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:40px;height:40px;opacity:.9}
+.slot{position:relative;overflow:hidden;padding-top:34px;border-bottom:4px solid #5a4a36}
+.slot::before{content:"";position:absolute;left:-6%;right:-6%;bottom:-18px;height:34px;background:radial-gradient(ellipse at 50% 0,#6b5640 0 60%,transparent 62%);z-index:3;pointer-events:none}
+.door{display:block;width:100%;text-align:left;font:inherit;color:inherit;border:0;cursor:pointer;border-radius:120px 120px 16px 16px;padding:100px 24px 34px;min-height:320px;position:relative;transform:translateY(22px);transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .3s}
+.door:focus-visible{outline:3px solid #F4EDE4;outline-offset:4px}
+.slot:hover .door,.door:focus-visible{animation:pop .75s cubic-bezier(.3,1.5,.5,1) forwards}
+.slot:hover .door svg{animation:peek 1.6s .7s ease-in-out infinite}
+.door svg{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:40px;height:40px;opacity:.95}
 .door h3{font-weight:500;font-size:24px}
 .door p{margin-top:10px;font-size:15px;line-height:1.5;opacity:.92}
+.door .open-hint{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;letter-spacing:.06em;opacity:0;transform:translateY(6px);transition:.35s .25s}
+.slot:hover .open-hint,.door:focus-visible .open-hint{opacity:1;transform:none}
+.dust{position:absolute;bottom:2px;width:10px;height:10px;border-radius:50%;background:#8a7356;opacity:0;z-index:4;pointer-events:none}
+.dust:nth-of-type(1){left:22%}.dust:nth-of-type(2){left:48%;width:7px;height:7px}.dust:nth-of-type(3){left:72%}
+.slot:hover .dust:nth-of-type(1){animation:puffL .7s ease-out}
+.slot:hover .dust:nth-of-type(2){animation:puffU .7s .05s ease-out}
+.slot:hover .dust:nth-of-type(3){animation:puffR .7s .1s ease-out}
+@keyframes pop{0%{transform:translateY(22px)}25%{transform:translateY(34px) scale(1.04,.94)}55%{transform:translateY(-18px) scale(.97,1.05)}72%{transform:translateY(-4px) rotate(-1.5deg)}86%{transform:translateY(-10px) rotate(1.2deg)}100%{transform:translateY(-8px) rotate(0)}}
+@keyframes peek{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) translateY(-4px) rotate(-10deg)}50%{transform:translateX(-50%)}75%{transform:translateX(-50%) translateY(-4px) rotate(10deg)}}
+@keyframes puffL{0%{opacity:.9;transform:none}100%{opacity:0;transform:translate(-26px,-22px) scale(1.8)}}
+@keyframes puffU{0%{opacity:.9;transform:none}100%{opacity:0;transform:translate(0,-30px) scale(1.6)}}
+@keyframes puffR{0%{opacity:.9;transform:none}100%{opacity:0;transform:translate(26px,-20px) scale(1.8)}}
+
+/* door modal */
+.room{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(40,36,29,.72);backdrop-filter:blur(6px)}
+.room.show{display:flex;animation:fade .3s ease}
+.frame{position:relative;width:min(680px,100%);max-height:92vh;border-radius:220px 220px 22px 22px;background:#FFF8F0;box-shadow:0 0 0 14px #5a4a36,0 40px 80px rgba(0,0,0,.4);perspective:1600px;overflow:visible}
+.inside{max-height:92vh;overflow:auto;padding:110px 42px 40px;border-radius:220px 220px 22px 22px;color:var(--ink)}
+.panel{position:absolute;inset:0;border-radius:220px 220px 22px 22px;transform-origin:left center;transform-style:preserve-3d;z-index:5;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 10px rgba(0,0,0,.08)}
+.panel::after{content:"";position:absolute;right:34px;top:55%;width:16px;height:16px;border-radius:50%;background:#F4D9B0;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.panel span{font-size:28px;color:#FFF8F0;font-weight:500}
+.room.show .panel{animation:swing 1.1s .15s cubic-bezier(.6,.05,.25,1) forwards}
+.room.show .inside>*{opacity:0;animation:rise2 .6s ease forwards}
+.room.show .inside>*:nth-child(1){animation-delay:.7s}.room.show .inside>*:nth-child(2){animation-delay:.8s}.room.show .inside>*:nth-child(3){animation-delay:.9s}.room.show .inside>*:nth-child(4){animation-delay:1s}.room.show .inside>*:nth-child(5){animation-delay:1.1s}.room.show .inside>*:nth-child(6){animation-delay:1.2s}
+@keyframes swing{0%{transform:rotateY(0)}15%{transform:rotateY(8deg)}100%{transform:rotateY(-108deg);opacity:.0;visibility:hidden}}
+@keyframes rise2{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.close{position:absolute;top:18px;right:18px;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:22px;cursor:pointer}
+.inside .tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);text-align:center}
+.inside h3{font-size:clamp(28px,4vw,38px);text-align:center;margin:10px 0 6px;font-weight:500}
+.inside .q{text-align:center;color:var(--muted);margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{border:1px solid var(--sand);background:#fff;border-radius:999px;padding:12px 18px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;transition:.25s}
+.chip:hover{border-color:var(--clay)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.insight{margin-top:24px;background:var(--bg);border-radius:18px;padding:24px;display:none}
+.insight.on{display:block;animation:rise2 .5s ease}
+.room.show .inside>.insight.on{opacity:1}
+.insight h4{font-size:19px;font-weight:600;margin-bottom:8px}
+.insight p{color:var(--muted);font-size:16px}
+.insight .try{margin-top:14px;padding:14px 16px;border-left:3px solid var(--clay);background:#fff;border-radius:10px;font-size:15px}
+.insight .sig{margin-top:14px;font-size:14px;color:var(--clay)}
+.insight .btn{margin-top:18px}
+.inside .fine{margin-top:18px;font-size:12px;color:var(--muted);text-align:center}
 .d1{background:#B5683F}.d2{background:#7F8B66}.d3{background:#B98A4E}.d4{background:#9A6B5F}.d5{background:#5F6B5A}
 
 /* about */
@@ -190,11 +238,11 @@ footer{padding:70px 0 40px}
     <p class="eyebrow reveal">Five areas · Little by Living</p>
     <h2 class="reveal d-1">Pick a door. Start anywhere.</h2>
     <div class="doors">
-      <div class="door d1 reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6m0 0-3 7m3-7 3 7M6 10l6-1 6 1"/></svg><h3>Movement</h3><p>Posture, mobility, back, neck and joint care. Simple breaks for long sitting days.</p></div>
-      <div class="door d2 reveal d-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8"/></svg><h3>Breathing</h3><p>Breath awareness, relaxation, meditation and yoga nidra.</p></div>
-      <div class="door d3 reveal d-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0zM9 8c0-2 3-2 3-4m3 4c0-2 3-2 3-4"/></svg><h3>Nourishment</h3><p>Real food, hydration, fibre and digestion. Mindful eating without rules.</p></div>
-      <div class="door d4 reveal d-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h3>Women's wellness</h3><p>PCOS, menstrual health, sleep and self-care, and what to ask your doctor.</p></div>
-      <div class="door d5 reveal d-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 21c-4-3-6-6-6-10a6 6 0 0 1 12 0c0 4-2 7-6 10zM12 21V9"/></svg><h3>Holistic</h3><p>How body, mind, surroundings and spirit connect, day to day.</p></div>
+      <div class="slot reveal"><button class="door d1" data-topic="movement" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6m0 0-3 7m3-7 3 7M6 10l6-1 6 1"/></svg><h3>Movement</h3><p>Posture, mobility, back, neck and joint care. Simple breaks for long sitting days.</p><span class="open-hint">Open the door →</span></button><span class="dust"></span><span class="dust"></span><span class="dust"></span></div>
+      <div class="slot reveal d-1"><button class="door d2" data-topic="breathing" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8"/></svg><h3>Breathing</h3><p>Breath awareness, relaxation, meditation and yoga nidra.</p><span class="open-hint">Open the door →</span></button><span class="dust"></span><span class="dust"></span><span class="dust"></span></div>
+      <div class="slot reveal d-2"><button class="door d3" data-topic="nourishment" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0zM9 8c0-2 3-2 3-4m3 4c0-2 3-2 3-4"/></svg><h3>Nourishment</h3><p>Real food, hydration, fibre and digestion. Mindful eating without rules.</p><span class="open-hint">Open the door →</span></button><span class="dust"></span><span class="dust"></span><span class="dust"></span></div>
+      <div class="slot reveal d-3"><button class="door d4" data-topic="women" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h3>Women's wellness</h3><p>PCOS, menstrual health, sleep and self-care, and what to ask your doctor.</p><span class="open-hint">Open the door →</span></button><span class="dust"></span><span class="dust"></span><span class="dust"></span></div>
+      <div class="slot reveal d-4"><button class="door d5" data-topic="holistic" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 21c-4-3-6-6-6-10a6 6 0 0 1 12 0c0 4-2 7-6 10zM12 21V9"/></svg><h3>Holistic</h3><p>How body, mind, surroundings and spirit connect, day to day.</p><span class="open-hint">Open the door →</span></button><span class="dust"></span><span class="dust"></span><span class="dust"></span></div>
     </div>
   </div>
 </section>
@@ -239,6 +287,21 @@ footer{padding:70px 0 40px}
   </div>
 </section>
 </main>
+
+<div class="room" id="room" role="dialog" aria-modal="true" aria-labelledby="room-title">
+  <div class="frame">
+    <div class="panel" id="panel" aria-hidden="true"><span id="panel-label"></span></div>
+    <button class="close" id="room-close" aria-label="Close">×</button>
+    <div class="inside">
+      <p class="tag" id="room-tag"></p>
+      <h3 id="room-title"></h3>
+      <p class="q" id="room-q"></p>
+      <div class="chips" id="room-chips"></div>
+      <div class="insight" id="room-insight" aria-live="polite"></div>
+      <p class="fine">General wellness education from Dr. Garima Tripathi. It isn't a diagnosis. For pain, injury or symptoms that worry you, please see a qualified clinician.</p>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -291,6 +354,53 @@ addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passi
 const btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
 btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}));
+
+/* ===== Doors: personalised insights ===== */
+const ROOMS={
+ movement:{color:'#B5683F',title:'Behind the Movement door',q:'Which sounds most like your day?',opts:[
+  ['I sit most of the day','The best posture is your next posture','Our bodies are built to change position. Sitting "perfectly" for hours is harder on your back and neck than shifting often. Small, frequent breaks beat one long workout at the end of the day.','Try this today: every 30–45 minutes, stand up, roll your shoulders back five times and walk to a window. Two minutes is enough.'],
+  ["I'm on my feet a lot",'Give your legs a reset','Long hours standing load the calves, feet and lower back. Shifting your weight, comfortable supportive footwear and a short wind-down routine make a real difference.','Try this today: in the evening, lie down with your legs resting up a wall for 5 minutes and breathe slowly.'],
+  ['I want to start moving more','Start smaller than you think','Consistency matters more than intensity. Choose movement you enjoy and build up gradually, so your joints and muscles have time to adapt.','Try this today: a 10-minute walk after one meal. If anything causes sharp or lasting pain, stop and get it checked.']]},
+ breathing:{color:'#7F8B66',title:'Behind the Breathing door',q:'What would you like breath to help with?',opts:[
+  ['I feel stressed','A longer out-breath calms the body','When your exhale is a little longer than your inhale, it signals your body to slow down. No forcing, no holding: just gentle, comfortable breaths.','Try this today: one hand on your belly, breathe in for 4, out for 6. Five rounds, wherever you are.'],
+  ['I struggle to switch off at night','Wind down before you lie down','Sleep comes more easily when the mind gets a signal that the day is done. A short, quiet routine helps more than scrolling until you feel tired.','Try this today: phone away 30 minutes before bed, then lie down and slowly notice each part of your body, from toes to head.'],
+  ["I'm curious about yoga nidra",'Rest that is guided','In yoga nidra you lie down comfortably and follow a calm voice that guides your attention through the body and breath. Most sessions last 10 to 30 minutes, and you simply listen.','Try this today: find a quiet corner, lie on your back with a light blanket and give yourself 10 undisturbed minutes.']]},
+ nourishment:{color:'#B98A4E',title:'Behind the Nourishment door',q:'What feels true for you right now?',opts:[
+  ['I skip meals when busy','Make the easy choice the ready one','When days get full, food is often the first thing to go. Having simple, ready options nearby keeps your energy steadier through the day.','Try this today: pack a small box of sprouts, roasted chana, fruit or curd for the next busy afternoon.'],
+  ['I feel heavy after eating','Slow down the first five bites','Eating quickly makes it harder to notice fullness. Chewing well and pausing between bites gives your digestion a gentler start.','Try this today: put your spoon down between bites for the first five. If discomfort is frequent or painful, talk to a doctor.'],
+  ['I want more protein (vegetarian)','Add one source to every meal','Vegetarian Indian food has plenty of protein when you plan for it: dals, sprouts, paneer, curd, chana, rajma, soy and nuts.','Try this today: add a bowl of curd, a handful of sprouts or a spoon of roasted chana to one meal you already eat.']]},
+ women:{color:'#9A6B5F',title:"Behind the Women's wellness door",q:'Where would you like to begin?',opts:[
+  ['My periods are irregular','Notes help your doctor help you','Dates alone don\'t tell the full story. Noting symptoms, energy and how your cycle affects daily life gives your doctor a much clearer picture.','Try this today: start a simple note on your phone with the date, any symptoms and one line on how you felt.'],
+  ["I've been told I have PCOS",'Questions to take to your doctor','Hearing "PCOS" can raise many questions. Good ones to start with: "What does this mean for me?" and "What can I do day to day alongside treatment?" Movement, sleep, stress and food all support how you feel.','Try this today: write down your three biggest questions before your next appointment.'],
+  ["I'm always tired",'Tiredness is a message worth listening to','Sleep, skipped meals, stress and low iron are common reasons women feel drained. Rest is not laziness; it is part of looking after yourself.','Try this today: notice your sleep and meals for three days. If tiredness continues, ask your doctor whether blood tests would help.']]},
+ holistic:{color:'#5F6B5A',title:'Behind the Holistic door',q:'What are you looking for?',opts:[
+  ['I feel scattered','Start with one anchor','You don\'t need a new life overnight. One small, steady habit in the morning gives the rest of the day something to hold on to.','Try this today: before your phone, drink a glass of water and spend two minutes in daylight by a window or outside.'],
+  ['I want a better routine','Attach new habits to old ones','New habits stick best when they ride along with something you already do, like tea, brushing your teeth or your commute.','Try this today: after your morning tea, do five slow stretches. Same time, same place, every day.'],
+  ['I want to feel more connected','Small moments of connection count','Wellbeing grows from your surroundings and people too: time outdoors, a real conversation, a moment of gratitude.','Try this today: take 10 minutes outside without your phone, or call someone you\'ve been meaning to speak to.']]}
+};
+const room=document.getElementById('room'),panel=document.getElementById('panel'),chipsEl=document.getElementById('room-chips'),ins=document.getElementById('room-insight');
+let lastDoor=null;
+function openRoom(key,btn){
+  const r=ROOMS[key];if(!r)return;lastDoor=btn;
+  panel.style.background=r.color;document.getElementById('panel-label').textContent=btn.querySelector('h3').textContent;
+  document.getElementById('room-tag').textContent='Little by Living';
+  document.getElementById('room-title').textContent=r.title;
+  document.getElementById('room-q').textContent=r.q;
+  chipsEl.innerHTML='';ins.className='insight';ins.innerHTML='';
+  r.opts.forEach((o,i)=>{const c=document.createElement('button');c.className='chip';c.type='button';c.textContent=o[0];c.setAttribute('aria-pressed','false');
+    c.onclick=()=>{chipsEl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');
+      ins.innerHTML='<h4></h4><p></p><div class="try"></div><p class="sig">— Garima</p><a class="btn dark" href="#book">Talk to me about this</a>';
+      ins.querySelector('h4').textContent=o[1];ins.querySelector('p').textContent=o[2];ins.querySelector('.try').textContent=o[3];
+      ins.querySelector('.btn').onclick=closeRoom;ins.className='insight';void ins.offsetWidth;ins.className='insight on';};
+    chipsEl.appendChild(c);});
+  room.classList.remove('show');void room.offsetWidth;room.classList.add('show');document.body.style.overflow='hidden';
+  setTimeout(()=>document.getElementById('room-close').focus(),300);
+}
+function closeRoom(){room.classList.remove('show');document.body.style.overflow='';if(lastDoor)lastDoor.focus();}
+document.querySelectorAll('.door').forEach(b=>b.addEventListener('click',()=>openRoom(b.dataset.topic,b)));
+document.getElementById('room-close').onclick=closeRoom;
+room.addEventListener('click',e=>{if(e.target===room)closeRoom();});
+room.addEventListener('keydown',e=>{if(e.key==='Escape')closeRoom();});
 </script>
 </body>
 </html>
