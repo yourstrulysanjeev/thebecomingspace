@@ -56,8 +56,8 @@ header.nav.scrolled{box-shadow:0 1px 0 var(--sand)}
 .b1{width:min(480px,90vw);height:min(480px,90vw);background:var(--sand);top:10px}
 .b2{width:200px;height:200px;background:#C8D1B5;right:4%;bottom:0;animation-delay:-5s}
 .b3{width:90px;height:90px;background:#E8C4A6;left:6%;top:30px;animation-delay:-9s}
-.portrait{position:relative;width:320px;height:440px;margin-top:44px;border-radius:160px 160px 14px 14px;background:#CDB9A0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#5b5243;font-size:13px;letter-spacing:.16em;box-shadow:0 30px 60px rgba(63,58,47,.15)}
-.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait{position:relative;width:360px;height:525px;margin-top:20px;display:flex;align-items:flex-end;justify-content:center}
+.portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 24px 30px rgba(63,58,47,.18));-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent);mask-image:linear-gradient(to bottom,#000 82%,transparent)}
 .badge{position:absolute;left:2%;bottom:40px;background:var(--cream);border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px rgba(63,58,47,.12);font-size:14px;animation:bob 5s ease-in-out infinite;z-index:3}
 .badge b{display:block;font-size:16px;font-weight:600}
 
@@ -183,7 +183,7 @@ footer{padding:70px 0 40px}
   .nav ul{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:6px;background:var(--bg);padding:20px 28px 28px;border-bottom:1px solid var(--sand);transform:translateY(-130%);transition:transform .35s}
   .nav ul.open{transform:none}
   .nav ul li{width:100%}.nav ul a{display:block;padding:12px 0}
-  .hero-art{min-height:480px}.portrait{width:270px;height:370px}
+  .hero-art{min-height:480px}.portrait{width:290px;height:423px}
   .areas,.about,.steps,.book{padding:72px 0}
 }
 </style>
@@ -218,8 +218,7 @@ footer{padding:70px 0 40px}
     <div class="hero-art" aria-hidden="false">
       <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
       <div class="portrait reveal d-2">
-        <!-- Replace with: <img src="garima.jpg" alt="Dr. Garima Tripathi"> -->
-        <span>PHOTO OF GARIMA</span>
+        <img src="garima.webp" alt="Illustration of Dr. Garima Tripathi waving hello" width="384" height="560">
       </div>
       <div class="badge"><b>Little by Living</b>One small step a day</div>
     </div>
